@@ -8,11 +8,11 @@ if (strpos($uri, $base) === 0) {
     $uri = substr($uri, strlen($base));
 }
 
-
 $archivo = __DIR__ . '/' . $uri;
 
 if ($uri !== '' && file_exists($archivo)) {
-    return false; 
+    return false;
 }
 
 require_once __DIR__ . '/index.php';
+

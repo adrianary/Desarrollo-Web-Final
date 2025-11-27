@@ -18,8 +18,18 @@ class ProductoModel
     public static function agregar($nuevo)
     {
         $productos = self::obtenerTodos();
-        $nuevo['id'] = uniqid();
+
+       
+        $ultimoId = 0;
+        if (!empty($productos)) {
+            $ultimoId = end($productos)['id'];
+        }
+
+        $nuevo['id'] = $ultimoId + 1;
+
+        
         $nuevo['promocion'] = null;
+
         $productos[] = $nuevo;
 
         self::guardarTodos($productos);
@@ -29,7 +39,7 @@ class ProductoModel
     public static function obtenerPorId($id)
     {
         foreach (self::obtenerTodos() as $p) {
-            if ($p['id'] === $id) return $p;
+            if ($p['id'] == $id) return $p;
         }
         return null;
     }
@@ -39,10 +49,12 @@ class ProductoModel
         $productos = self::obtenerTodos();
 
         foreach ($productos as &$p) {
-            if ($p['id'] === $id) {
+            if ($p['id'] == $id) {
+
                 $p['nombre'] = $datos['nombre'];
                 $p['precio'] = $datos['precio'];
                 $p['descripcion'] = $datos['descripcion'];
+
                 self::guardarTodos($productos);
                 return $p;
             }
@@ -50,21 +62,42 @@ class ProductoModel
         return null;
     }
 
-    public static function eliminar($id)
-    {
-        $productos = array_filter(self::obtenerTodos(), fn($p) => $p['id'] !== $id);
-        self::guardarTodos(array_values($productos));
+public static function eliminar($id)
+{
+    $productos = self::obtenerTodos();
+
+
+    $cantidadAntes = count($productos);
+
+    
+    $productos = array_filter($productos, fn($p) => $p['id'] != $id);
+
+    
+    $cantidadDespues = count($productos);
+
+   
+    if ($cantidadAntes === $cantidadDespues) {
+        return false;
     }
+
+    
+    self::guardarTodos(array_values($productos));
+
+    return true;
+}
+
 
     public static function crearPromocion($id, $descuento)
     {
         $productos = self::obtenerTodos();
 
         foreach ($productos as &$p) {
-            if ($p['id'] === $id) {
+
+            if ($p['id'] == $id) {
 
                 $precioFinal = $p['precio'] - ($p['precio'] * ($descuento / 100));
 
+                
                 $p['promocion'] = [
                     "descuento" => $descuento,
                     "totalConDescuento" => round($precioFinal, 2)
@@ -74,7 +107,6 @@ class ProductoModel
                 return $p;
             }
         }
-
         return null;
     }
 }

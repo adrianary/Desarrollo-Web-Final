@@ -7,11 +7,14 @@ class ProductoController
 {
     public static function listar()
     {
+        header("Content-Type: application/json");
         echo json_encode(ProductoModel::obtenerTodos());
     }
 
     public static function obtener($id)
     {
+        header("Content-Type: application/json");
+
         $producto = ProductoModel::obtenerPorId($id);
 
         if (!$producto) {
@@ -25,6 +28,8 @@ class ProductoController
 
     public static function crear()
     {
+        header("Content-Type: application/json");
+
         $data = json_decode(file_get_contents("php://input"), true);
 
         $errores = ProductoValidator::validarProducto($data);
@@ -45,6 +50,8 @@ class ProductoController
 
     public static function editar($id)
     {
+        header("Content-Type: application/json");
+
         $data = json_decode(file_get_contents("php://input"), true);
         $errores = ProductoValidator::validarProducto($data);
 
@@ -70,12 +77,23 @@ class ProductoController
 
     public static function eliminar($id)
     {
-        ProductoModel::eliminar($id);
+        header("Content-Type: application/json");
+
+        $result = ProductoModel::eliminar($id);
+
+        if ($result === false) {
+            http_response_code(404);
+            echo json_encode(["error" => "Producto no encontrado"]);
+            return;
+        }
+
         echo json_encode(["mensaje" => "Producto eliminado"]);
     }
 
     public static function promocion($id)
     {
+        header("Content-Type: application/json");
+
         $data = json_decode(file_get_contents("php://input"), true);
         $errores = ProductoValidator::validarPromocion($data);
 

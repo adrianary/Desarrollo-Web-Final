@@ -1,12 +1,19 @@
 [
     {
-        "nombre": "Camiseta b\u00e1sica",
-        "precio": 20,
-        "descripcion": "Camiseta de algod\u00f3n color blanco, talle M",
-        "id": "69280d91c62e2",
+        "nombre": "Camiseta premium",
+        "precio": 30,
+        "descripcion": "Camiseta de algod\u00f3n negra",
+        "id": 1,
         "promocion": {
             "descuento": 50,
-            "totalConDescuento": 10
+            "totalConDescuento": 15
         }
+    },
+    {
+        "nombre": "Camiseta b\u00e1sica",
+        "precio": 20,
+        "descripcion": "Camiseta de algod\u00f3n negra",
+        "id": 2,
+        "promocion": null
     }
 ]
